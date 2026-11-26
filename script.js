@@ -65,16 +65,25 @@
   if (copyBtn && emailLink) {
     copyBtn.addEventListener("click", function () {
       var address = emailLink.getAttribute("href").replace("mailto:", "");
-      var done = function () {
-        copyBtn.textContent = "Copied";
-        copyBtn.classList.add("is_copied");
+      var showStatus = function (message, copied) {
+        copyBtn.textContent = message;
+        copyBtn.classList.toggle("is_copied", copied);
         setTimeout(function () {
           copyBtn.textContent = "Copy";
           copyBtn.classList.remove("is_copied");
         }, 1800);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(address).then(done);
+        navigator.clipboard.writeText(address).then(
+          function () {
+            showStatus("Copied", true);
+          },
+          function () {
+            showStatus("Copy failed", false);
+          }
+        );
+      } else {
+        showStatus("Copy unavailable", false);
       }
     });
   }
