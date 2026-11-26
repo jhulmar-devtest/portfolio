@@ -62,28 +62,39 @@
   /* Copy email to clipboard */
   var copyBtn = document.getElementById("copyEmail");
   var emailLink = document.getElementById("emailLink");
+  var copyStatus = document.getElementById("copyEmailStatus");
   if (copyBtn && emailLink) {
+    var statusTimeout;
     copyBtn.addEventListener("click", function () {
       var address = emailLink.getAttribute("href").replace("mailto:", "");
-      var showStatus = function (message, copied) {
-        copyBtn.textContent = message;
+      var showStatus = function (message, label, copied) {
+        if (copyStatus) copyStatus.textContent = message;
+        copyBtn.setAttribute("aria-label", label);
+        copyBtn.setAttribute("title", label);
         copyBtn.classList.toggle("is_copied", copied);
-        setTimeout(function () {
-          copyBtn.textContent = "Copy";
+        clearTimeout(statusTimeout);
+        statusTimeout = setTimeout(function () {
+          if (copyStatus) copyStatus.textContent = "";
+          copyBtn.setAttribute("aria-label", "Copy email address");
+          copyBtn.setAttribute("title", "Copy email address");
           copyBtn.classList.remove("is_copied");
         }, 1800);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(address).then(
           function () {
-            showStatus("Copied", true);
+            showStatus("Email copied", "Email copied", true);
           },
           function () {
-            showStatus("Copy failed", false);
+            showStatus("Could not copy email", "Could not copy email", false);
           }
         );
       } else {
-        showStatus("Copy unavailable", false);
+        showStatus(
+          "Clipboard is unavailable",
+          "Clipboard is unavailable",
+          false
+        );
       }
     });
   }

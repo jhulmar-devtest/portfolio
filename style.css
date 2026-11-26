@@ -616,16 +616,40 @@ main {
 
 .copy_btn {
   flex: none;
-  padding: 8px 18px;
-  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 50%;
   border: 1.5px solid rgba(255, 255, 255, 0.4);
   background: transparent;
   color: #fff;
-  font: 600 0.88rem var(--font-body);
   cursor: pointer;
   transition:
     background-color 0.2s ease,
     color 0.2s ease;
+}
+.copy_icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+.sr_only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 .copy_btn:hover,
 .copy_btn.is_copied {
@@ -692,10 +716,7 @@ main {
     font-size: 1.05rem;
   }
   .footer_links li {
-    align-items: flex-start;
-  }
-  .copy_btn {
-    margin-top: 24px;
+    align-items: center;
   }
 }
 
